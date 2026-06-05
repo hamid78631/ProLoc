@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_proloc_equipment,proloc.equipment,model_proloc_equipment,base.group_user,1,1,1,1
+access_proloc_rental_request,proloc.rental.request,model_proloc_rental_request,base.group_user,1,1,1,1
+access_proloc_rental_order,proloc.rental.order,model_proloc_rental_order,base.group_user,1,1,1,1
+access_proloc_rental_line,proloc.rental.line,model_proloc_rental_line,base.group_user,1,1,1,1
+access_proloc_maintenance_ticket,proloc.maintenance.ticket,model_proloc_maintenance_ticket,base.group_user,1,1,1,1
+access_proloc_damage_report,proloc.damage.report,model_proloc_damage_report,base.group_user,1,1,1,1

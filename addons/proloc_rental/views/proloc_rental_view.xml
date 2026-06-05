@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- DEMANDES DE LOCATION -->
+    <record id="view_proloc_rental_request_tree" model="ir.ui.view">
+        <field name="name">proloc.rental.request.tree</field>
+        <field name="model">proloc.rental.request</field>
+        <field name="arch" type="xml">
+            <tree string="Demandes de Location">
+                <field name="name"/>
+                <field name="client_id"/>
+                <field name="date_request"/>
+                <field name="state" widget="badge" decoration-info="state == 'draft'" decoration-success="state == 'verified'" decoration-danger="state == 'rejected'"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_proloc_rental_request_form" model="ir.ui.view">
+        <field name="name">proloc.rental.request.form</field>
+        <field name="model">proloc.rental.request</field>
+        <field name="arch" type="xml">
+            <form string="Demande de Location">
+                <header>
+                    <button name="action_verify_availability" string="Vérifier Dispo" type="object" invisible="state != 'draft'" class="btn-primary"/>
+                    <button name="action_reject" string="Refuser (Indisponible)" type="object" invisible="state != 'draft'" class="btn-secondary"/>
+                    <!-- Bouton Convertir en Contrat ajouté -->
+                    <button name="action_convert_to_order" string="Convertir en Contrat" type="object" invisible="state != 'verified'" class="btn-success"/>
+                    
+                    <field name="state" widget="statusbar" statusbar_visible="draft,verified,rejected,converted"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <field name="client_id"/>
+                        <field name="date_request"/>
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_proloc_rental_request" model="ir.actions.act_window">
+        <field name="name">Demandes Initiales</field>
+        <field name="res_model">proloc.rental.request</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- CONTRATS DE LOCATION -->
+    <record id="view_proloc_rental_order_kanban" model="ir.ui.view">
+        <field name="name">proloc.rental.order.kanban</field>
+        <field name="model">proloc.rental.order</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state" quick_create="false">
+                <field name="name"/>
+                <field name="client_id"/>
+                <field name="total_rental_cost"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_global_click">
+                            <div class="oe_kanban_details">
+                                <strong class="o_kanban_record_title"><field name="name"/></strong>
+                                <div>Client : <field name="client_id"/></div>
+                                <div>Total : <field name="total_rental_cost"/> DH</div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_proloc_rental_order_tree" model="ir.ui.view">
+        <field name="name">proloc.rental.order.tree</field>
+        <field name="model">proloc.rental.order</field>
+        <field name="arch" type="xml">
+            <tree string="Contrats de Location">
+                <field name="name"/>
+                <field name="client_id"/>
+                <field name="date_start"/>
+                <field name="date_end"/>
+                <field name="total_rental_cost" sum="Total Global"/>
+                <field name="state" widget="badge"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_proloc_rental_order_form" model="ir.ui.view">
+        <field name="name">proloc.rental.order.form</field>
+        <field name="model">proloc.rental.order</field>
+        <field name="arch" type="xml">
+            <form string="Contrat de Location">
+                <header>
+                    <button name="action_send_quotation" string="Envoyer le Devis" type="object" invisible="state != 'draft'" class="btn-primary"/>
+                    <button name="action_confirm_deposit" string="Valider la Caution" type="object" invisible="state != 'sent'" class="btn-primary"/>
+                    <button name="action_pickup_equipment" string="Livrer / Récupérer Outil" type="object" invisible="state != 'confirmed'" class="btn-primary"/>
+                    <button name="action_return_equipment" string="Enregistrer la Restitution" type="object" invisible="state != 'active'" class="btn-primary"/>
+                    
+                    <field name="state" widget="statusbar" statusbar_visible="draft,sent,confirmed,active,returned,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <group string="Client &amp; Origine">
+                            <field name="client_id"/>
+                            <field name="request_id"/>
+                        </group>
+                        <group string="Période de Location">
+                            <field name="date_start"/>
+                            <field name="date_end"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Matériels Loués" name="equipment_lines">
+                            <field name="rental_line_ids">
+                                <tree editable="bottom">
+                                    <field name="equipment_id" domain="[('status', '=', 'available')]"/>
+                                    <field name="duration_days"/>
+                                    <field name="price_unit"/>
+                                    <field name="price_subtotal" readonly="1"/>
+                                </tree>
+                            </field>
+                            <group class="oe_subtotal_footer oe_right">
+                                <field name="total_caution" readonly="1"/>
+                                <field name="total_rental_cost" readonly="1" class="oe_subtotal_footer_separator"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_proloc_rental_order" model="ir.actions.act_window">
+        <field name="name">Contrats de Location</field>
+        <field name="res_model">proloc.rental.order</field>
+        <field name="view_mode">kanban,tree,form</field>
+    </record>
+
+    <!-- CONSTATS DE DOMMAGES -->
+    <record id="view_proloc_damage_report_tree" model="ir.ui.view">
+        <field name="name">proloc.damage.report.tree</field>
+        <field name="model">proloc.damage.report</field>
+        <field name="arch" type="xml">
+            <tree string="Constats de Dommages">
+                <field name="name"/>
+                <field name="rental_order_id"/>
+                <field name="equipment_id"/>
+                <field name="estimated_repair_cost"/>
+                <field name="action_taken" widget="badge"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_proloc_damage_report_form" model="ir.ui.view">
+        <field name="name">proloc.damage.report.form</field>
+        <field name="model">proloc.damage.report</field>
+        <field name="arch" type="xml">
+            <form string="Constat de Dommage">
+                <header>
+                    <button name="action_trigger_maintenance" string="Envoyer en Réparation" type="object" invisible="action_taken == 'send_maintenance'" class="btn-danger"/>
+                    <field name="action_taken" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="rental_order_id"/>
+                            <field name="equipment_id"/>
+                        </group>
+                        <group>
+                            <field name="estimated_repair_cost"/>
+                        </group>
+                    </group>
+                    <group string="Détails des dégâts constatés">
+                        <field name="damage_description" nolabel="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_proloc_damage" model="ir.actions.act_window">
+        <field name="name">Constats de Dommages</field>
+        <field name="res_model">proloc.damage.report</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+</odoo>

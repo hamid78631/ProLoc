@@ -8,3 +8,9 @@
 # from . import rental_order_line
 # from . import rental_deposit
 # from . import rental_inspection
+
+# -*- coding: utf-8 -*-
+from . import proloc_equipment
+from . import proloc_rental
+from . import proloc_maintenance
+from . import proloc_damage

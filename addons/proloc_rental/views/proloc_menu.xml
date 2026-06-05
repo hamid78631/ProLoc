@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_proloc_root" name="ProLoc Rental" action="action_proloc_equipment" sequence="10"/>
+
+    <menuitem id="menu_proloc_rentals" name="Flux Locations" parent="menu_proloc_root" sequence="10"/>
+    <menuitem id="menu_proloc_maintenance_cat" name="Flux Maintenance" parent="menu_proloc_root" sequence="20"/>
+    <menuitem id="menu_proloc_equipments_cat" name="Configurations Parc" parent="menu_proloc_root" sequence="30"/>
+
+    <menuitem id="menu_action_proloc_request" name="1. Demandes Reçues" parent="menu_proloc_rentals" action="action_proloc_rental_request" sequence="10"/>
+    <menuitem id="menu_action_proloc_order" name="2. Contrats &amp; Devis" parent="menu_proloc_rentals" action="action_proloc_rental_order" sequence="20"/>
+    <menuitem id="menu_action_proloc_damage" name="3. Constats Dommages" parent="menu_proloc_rentals" action="action_proloc_damage" sequence="30"/>
+    
+    <menuitem id="menu_action_proloc_maintenance_ticket" name="Tickets d'Intervention" parent="menu_proloc_maintenance_cat" action="action_proloc_maintenance" sequence="10"/>
+    
+    <menuitem id="menu_action_proloc_equipment" name="Nos Machines Équipements" parent="menu_proloc_equipments_cat" action="action_proloc_equipment" sequence="10"/>
+</odoo>

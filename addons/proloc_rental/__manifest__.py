@@ -36,28 +36,18 @@ Développé dans le cadre du cours de Conception de SI.
         'account',        # facturation
         'purchase',       # achats (réapprovisionnement du parc, prestataires)
         'maintenance',    # interventions préventives/curatives
+        'mail',
     ],
 
     # === Fichiers à charger ===
     # On ajoutera ces lignes au fur et à mesure du développement.
     'data': [
-        # --- Sécurité ---
-        # 'security/security_groups.xml',
-        # 'security/ir.model.access.csv',
-
-        # --- Données initiales ---
-        # 'data/rental_sequence.xml',
-
-        # --- Vues ---
-        # 'views/tool_category_views.xml',
-        # 'views/product_template_views.xml',
-        # 'views/rental_order_views.xml',
-        # 'views/rental_inspection_views.xml',
-        # 'views/menus.xml',
-
-        # --- Rapports ---
-        # 'reports/rental_order_report.xml',
-        # 'reports/rental_order_template.xml',
+        'security/ir.model.access.csv',
+        'data/proloc_demo_data.xml',
+        'views/proloc_equipment_view.xml',
+        'views/proloc_rental_view.xml',
+        'views/proloc_maintenance_view.xml',
+        'views/proloc_menu.xml',
     ],
 
     # === Métadonnées ===

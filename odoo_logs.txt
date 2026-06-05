@@ -1,0 +1,200 @@
+proloc_odoo  |     return func(inst, *args, **kwargs)
+proloc_odoo  |   File "/usr/lib/python3/dist-packages/odoo/modules/registry.py", line 110, in new
+proloc_odoo  |     odoo.modules.load_modules(registry, force_demo, status, update_module)
+proloc_odoo  |   File "/usr/lib/python3/dist-packages/odoo/modules/loading.py", line 481, in load_modules
+proloc_odoo  |     processed_modules += load_marked_modules(env, graph,
+proloc_odoo  |   File "/usr/lib/python3/dist-packages/odoo/modules/loading.py", line 366, in load_marked_modules
+proloc_odoo  |     loaded, processed = load_module_graph(
+proloc_odoo  |   File "/usr/lib/python3/dist-packages/odoo/modules/loading.py", line 229, in load_module_graph
+proloc_odoo  |     load_data(env, idref, mode, kind='data', package=package)
+proloc_odoo  |   File "/usr/lib/python3/dist-packages/odoo/modules/loading.py", line 73, in load_data
+proloc_odoo  |     tools.convert_file(env, package.name, filename, idref, mode, noupdate, kind)
+proloc_odoo  |   File "/usr/lib/python3/dist-packages/odoo/tools/convert.py", line 682, in convert_file
+proloc_odoo  |     convert_xml_import(env, module, fp, idref, mode, noupdate)
+proloc_odoo  |   File "/usr/lib/python3/dist-packages/odoo/tools/convert.py", line 731, in convert_xml_import
+proloc_odoo  |     relaxng.assert_(doc)
+proloc_odoo  |   File "src/lxml/etree.pyx", line 3648, in lxml.etree._Validator.assert_
+proloc_odoo  | AssertionError: Element odoo has extra content: record, line 3
+proloc_odoo  | 2026-06-04 14:14:02,379 1 INFO proloc werkzeug: 172.22.0.1 - - [04/Jun/2026 14:14:02] "POST /web/dataset/call_button HTTP/1.1" 200 - 3181 0.777 1.849
+proloc_odoo  | 2026-06-04 14:15:02,934 1 INFO ? odoo.service.server: Initiating shutdown 
+proloc_odoo  | 2026-06-04 14:15:02,934 1 INFO ? odoo.service.server: Hit CTRL-C again or send a second signal to force the shutdown. 
+proloc_odoo  | 2026-06-04 14:15:03,053 1 INFO ? odoo.sql_db: ConnectionPool(used=0/count=0/max=64): Closed 5 connections  
+proloc_odoo  | 2026-06-05 10:10:29,701 1 INFO ? odoo: Odoo version 17.0-20260513 
+proloc_odoo  | 2026-06-05 10:10:29,703 1 INFO ? odoo: Using configuration file at /etc/odoo/odoo.conf 
+proloc_odoo  | 2026-06-05 10:10:29,704 1 INFO ? odoo: addons paths: ['/usr/lib/python3/dist-packages/odoo/addons', '/var/lib/odoo/addons/17.0', '/mnt/extra-addons'] 
+proloc_odoo  | 2026-06-05 10:10:29,704 1 INFO ? odoo: database: odoo@db:5432 
+proloc_odoo  | 2026-06-05 10:10:30,000 1 INFO ? odoo.addons.base.models.ir_actions_report: Will use the Wkhtmltopdf binary at /usr/local/bin/wkhtmltopdf 
+proloc_odoo  | 2026-06-05 10:10:30,523 1 INFO ? odoo.service.server: HTTP service (werkzeug) running on be34a7f0850a:8069 
+proloc_odoo  | 2026-06-05 10:10:36,432 1 INFO ? odoo.modules.loading: loading 1 modules... 
+proloc_odoo  | 2026-06-05 10:10:36,443 1 INFO ? odoo.modules.loading: 1 modules loaded in 0.01s, 0 queries (+0 extra) 
+proloc_odoo  | 2026-06-05 10:10:36,703 1 INFO ? odoo.modules.loading: loading 57 modules... 
+proloc_odoo  | 2026-06-05 10:10:38,937 1 INFO ? odoo.modules.loading: 57 modules loaded in 2.23s, 0 queries (+0 extra) 
+proloc_odoo  | 2026-06-05 10:10:39,201 1 INFO ? odoo.modules.loading: Modules loaded. 
+proloc_odoo  | 2026-06-05 10:10:39,220 1 INFO ? odoo.modules.registry: Registry loaded in 2.926s 
+proloc_odoo  | 2026-06-05 10:10:39,223 1 INFO proloc odoo.addons.base.models.ir_http: Generating routing map for key None 
+proloc_odoo  | 2026-06-05 10:10:39,376 1 INFO proloc werkzeug: 172.22.0.1 - - [05/Jun/2026 10:10:39] "GET / HTTP/1.1" 303 - 25 0.264 2.878
+proloc_odoo  | 2026-06-05 10:10:39,416 1 INFO proloc werkzeug: 172.22.0.1 - - [05/Jun/2026 10:10:39] "GET /web HTTP/1.1" 303 - 5 0.006 0.025
+proloc_odoo  | 2026-06-05 10:10:40,700 1 INFO proloc werkzeug: 172.22.0.1 - - [05/Jun/2026 10:10:40] "GET /web/login HTTP/1.1" 200 - 60 0.124 1.147
+proloc_odoo  | 2026-06-05 10:10:40,851 1 INFO proloc werkzeug: 172.22.0.1 - - [05/Jun/2026 10:10:40] "GET /web/binary/company_logo HTTP/1.1" 304 - 6 0.025 0.058
+proloc_odoo  | 2026-06-05 10:10:45,736 1 INFO proloc werkzeug: 172.22.0.1 - - [05/Jun/2026 10:10:45] "GET / HTTP/1.1" 303 - 3 0.004 0.012
+proloc_odoo  | 2026-06-05 10:10:49,890 1 INFO proloc werkzeug: 172.22.0.1 - - [05/Jun/2026 10:10:49] "GET /web HTTP/1.1" 200 - 68 0.180 3.943
+proloc_odoo  | 2026-06-05 10:10:50,378 1 INFO proloc werkzeug: 172.22.0.1 - - [05/Jun/2026 10:10:50] "GET /web/manifest.webmanifest HTTP/1.1" 200 - 9 0.023 0.016
+proloc_odoo  | 2026-06-05 10:10:50,408 1 INFO proloc werkzeug: 172.22.0.1 - - [05/Jun/2026 10:10:50] "GET /bus/websocket_worker_bundle?v=17.0-3 HTTP/1.1" 304 - 4 0.009 0.009
+proloc_odoo  | 2026-06-05 10:10:50,484 1 INFO proloc werkzeug: 172.22.0.1 - - [05/Jun/2026 10:10:50] "POST /web/dataset/call_kw/res.users/systray_get_activities HTTP/1.1" 200 - 4 0.011 0.015
+proloc_odoo  | 2026-06-05 10:10:50,680 1 INFO proloc werkzeug: 172.22.0.1 - - [05/Jun/2026 10:10:50] "POST /web/action/load HTTP/1.1" 200 - 6 0.025 0.161
+proloc_odoo  | 2026-06-05 10:10:50,715 1 INFO proloc werkzeug: 172.22.0.1 - - [05/Jun/2026 10:10:50] "GET /web/image?model=res.users&field=avatar_128&id=2 HTTP/1.1" 304 - 15 0.077 0.140
+proloc_odoo  | 2026-06-05 10:10:50,752 1 INFO proloc werkzeug: 172.22.0.1 - - [05/Jun/2026 10:10:50] "POST /mail/init_messaging HTTP/1.1" 200 - 55 0.135 0.213
+proloc_odoo  | 2026-06-05 10:10:50,809 1 INFO proloc werkzeug: 172.22.0.1 - - [05/Jun/2026 10:10:50] "GET /websocket?version=17.0-3 HTTP/1.1" 101 - 1 0.001 0.014
+proloc_odoo  | 2026-06-05 10:10:50,823 1 INFO proloc werkzeug: 172.22.0.1 - - [05/Jun/2026 10:10:50] "POST /mail/load_message_failures HTTP/1.1" 200 - 3 0.006 0.012
+proloc_odoo  | 2026-06-05 10:10:50,920 1 INFO proloc werkzeug: 172.22.0.1 - - [05/Jun/2026 10:10:50] "POST /mail/inbox/messages HTTP/1.1" 200 - 7 0.007 0.009
+proloc_odoo  | 2026-06-05 10:10:51,162 1 INFO ? odoo.addons.bus.models.bus: Bus.loop listen imbus on db postgres 
+proloc_odoo  | 2026-06-05 10:10:52,578 1 INFO proloc werkzeug: 172.22.0.1 - - [05/Jun/2026 10:10:52] "GET /web/service-worker.js HTTP/1.1" 200 - 1 0.001 0.016
+proloc_odoo  | 2026-06-05 10:10:56,429 1 INFO proloc werkzeug: 172.22.0.1 - - [05/Jun/2026 10:10:56] "POST /web/action/load HTTP/1.1" 200 - 8 0.013 0.013
+proloc_odoo  | 2026-06-05 10:10:59,085 1 INFO proloc werkzeug: 172.22.0.1 - - [05/Jun/2026 10:10:59] "POST /web/dataset/call_kw/res.config.settings/get_views HTTP/1.1" 200 - 407 0.421 2.196
+proloc_odoo  | 2026-06-05 10:10:59,735 1 INFO proloc werkzeug: 172.22.0.1 - - [05/Jun/2026 10:10:59] "POST /web/dataset/call_kw/res.config.settings/onchange HTTP/1.1" 200 - 377 0.271 0.327
+proloc_odoo  | 2026-06-05 10:10:59,894 1 INFO proloc werkzeug: 172.22.0.1 - - [05/Jun/2026 10:10:59] "POST /base_setup/demo_active HTTP/1.1" 200 - 2 0.002 0.005
+proloc_odoo  | 2026-06-05 10:10:59,937 1 INFO proloc werkzeug: 172.22.0.1 - - [05/Jun/2026 10:10:59] "POST /base_setup/data HTTP/1.1" 200 - 6 0.016 0.008
+proloc_odoo  | 2026-06-05 10:11:07,794 1 INFO proloc werkzeug: 172.22.0.1 - - [05/Jun/2026 10:11:07] "GET /web?debug=1 HTTP/1.1" 200 - 12 0.013 0.027
+proloc_odoo  | 2026-06-05 10:11:08,199 1 INFO proloc werkzeug: 172.22.0.1 - - [05/Jun/2026 10:11:08] "GET /web/manifest.webmanifest HTTP/1.1" 200 - 7 0.009 0.020
+proloc_odoo  | 2026-06-05 10:11:08,251 1 INFO proloc werkzeug: 172.22.0.1 - - [05/Jun/2026 10:11:08] "GET /bus/websocket_worker_bundle?v=17.0-3 HTTP/1.1" 304 - 3 0.007 0.012
+proloc_odoo  | 2026-06-05 10:11:08,301 1 INFO proloc werkzeug: 172.22.0.1 - - [05/Jun/2026 10:11:08] "POST /web/dataset/call_kw/res.users/systray_get_activities HTTP/1.1" 200 - 2 0.003 0.011
+proloc_odoo  | 2026-06-05 10:11:08,333 1 INFO proloc werkzeug: 172.22.0.1 - - [05/Jun/2026 10:11:08] "POST /mail/init_messaging HTTP/1.1" 200 - 32 0.048 0.050
+proloc_odoo  | 2026-06-05 10:11:08,365 1 INFO proloc werkzeug: 172.22.0.1 - - [05/Jun/2026 10:11:08] "POST /web/action/load HTTP/1.1" 200 - 6 0.014 0.022
+proloc_odoo  | 2026-06-05 10:11:08,371 1 INFO proloc werkzeug: 172.22.0.1 - - [05/Jun/2026 10:11:08] "GET /web/image?model=res.users&field=avatar_128&id=2 HTTP/1.1" 304 - 8 0.014 0.025
+proloc_odoo  | 2026-06-05 10:11:08,481 1 INFO proloc werkzeug: 172.22.0.1 - - [05/Jun/2026 10:11:08] "POST /mail/load_message_failures HTTP/1.1" 200 - 3 0.003 0.007
+proloc_odoo  | 2026-06-05 10:11:08,594 1 INFO proloc werkzeug: 172.22.0.1 - - [05/Jun/2026 10:11:08] "POST /mail/inbox/messages HTTP/1.1" 200 - 4 0.007 0.011
+proloc_odoo  | 2026-06-05 10:11:08,601 1 INFO proloc werkzeug: 172.22.0.1 - - [05/Jun/2026 10:11:08] "GET /websocket?version=17.0-3 HTTP/1.1" 101 - 1 0.001 0.009
+proloc_odoo  | 2026-06-05 10:11:10,186 1 INFO proloc werkzeug: 172.22.0.1 - - [05/Jun/2026 10:11:10] "GET /web/service-worker.js HTTP/1.1" 200 - 1 0.001 0.007
+proloc_odoo  | 2026-06-05 10:11:15,519 1 INFO proloc werkzeug: 172.22.0.1 - - [05/Jun/2026 10:11:15] "POST /web/action/load HTTP/1.1" 200 - 9 0.018 0.016
+proloc_odoo  | 2026-06-05 10:11:15,679 1 INFO proloc werkzeug: 172.22.0.1 - - [05/Jun/2026 10:11:15] "POST /web/dataset/call_kw/ir.module.module/get_views HTTP/1.1" 200 - 44 0.050 0.060
+proloc_odoo  | 2026-06-05 10:11:15,721 1 INFO proloc werkzeug: 172.22.0.1 - - [05/Jun/2026 10:11:15] "POST /web/dataset/call_kw/ir.module.module/search_panel_select_range HTTP/1.1" 200 - 1 0.001 0.014
+proloc_odoo  | 2026-06-05 10:11:15,781 1 INFO proloc werkzeug: 172.22.0.1 - - [05/Jun/2026 10:11:15] "POST /web/dataset/call_kw/ir.module.module/search_panel_select_range HTTP/1.1" 200 - 40 0.044 0.028
+proloc_odoo  | 2026-06-05 10:11:15,948 1 INFO proloc werkzeug: 172.22.0.1 - - [05/Jun/2026 10:11:15] "POST /web/dataset/call_kw/ir.module.module/web_search_read HTTP/1.1" 200 - 3 0.008 0.218
+proloc_odoo  | 2026-06-05 10:11:19,158 1 INFO proloc werkzeug: 172.22.0.1 - - [05/Jun/2026 10:11:19] "POST /web/dataset/call_kw/ir.module.module/search_panel_select_range HTTP/1.1" 200 - 38 0.050 0.029
+proloc_odoo  | 2026-06-05 10:11:19,263 1 INFO proloc werkzeug: 172.22.0.1 - - [05/Jun/2026 10:11:19] "POST /web/dataset/call_kw/ir.module.module/web_search_read HTTP/1.1" 200 - 4 0.013 0.166
+proloc_odoo  | 2026-06-05 10:11:24,440 1 INFO proloc werkzeug: 172.22.0.1 - - [05/Jun/2026 10:11:24] "POST /web/dataset/call_kw/ir.module.module/search_panel_select_range HTTP/1.1" 200 - 38 0.053 0.047
+proloc_odoo  | 2026-06-05 10:11:24,473 1 INFO proloc werkzeug: 172.22.0.1 - - [05/Jun/2026 10:11:24] "POST /web/dataset/call_kw/ir.module.module/web_search_read HTTP/1.1" 200 - 3 0.007 0.011
+proloc_odoo  | 2026-06-05 10:11:29,290 1 INFO proloc werkzeug: 172.22.0.1 - - [05/Jun/2026 10:11:29] "POST /web/dataset/call_button HTTP/1.1" 200 - 1 0.001 0.023
+proloc_odoo  | 2026-06-05 10:11:29,333 1 INFO proloc werkzeug: 172.22.0.1 - - [05/Jun/2026 10:11:29] "POST /web/dataset/call_kw/ir.module.module/get_views HTTP/1.1" 200 - 7 0.007 0.017
+proloc_odoo  | 2026-06-05 10:11:29,504 1 INFO proloc werkzeug: 172.22.0.1 - - [05/Jun/2026 10:11:29] "POST /web/dataset/call_kw/ir.module.module/web_read HTTP/1.1" 200 - 16 0.030 0.111
+proloc_odoo  | 2026-06-05 10:11:29,611 1 INFO proloc werkzeug: 172.22.0.1 - - [05/Jun/2026 10:11:29] "GET /web/bundle/web_editor.backend_assets_wysiwyg?lang=fr_CA&debug=1 HTTP/1.1" 200 - 7 0.004 0.036
+proloc_odoo  | 2026-06-05 10:11:29,746 1 INFO proloc werkzeug: 172.22.0.1 - - [05/Jun/2026 10:11:29] "GET /web/image?model=ir.module.module&id=662&field=icon_image&unique=1780582439000 HTTP/1.1" 200 - 3 0.004 0.015
+proloc_odoo  | 2026-06-05 10:11:30,662 1 INFO proloc odoo.addons.base.models.ir_cron: Starting job `Account: Post draft entries with auto_post enabled and accounting date up to today`. 
+proloc_odoo  | 2026-06-05 10:11:30,716 1 INFO proloc odoo.addons.base.models.ir_cron: Job done: `Account: Post draft entries with auto_post enabled and accounting date up to today` (0.053s). 
+proloc_odoo  | 2026-06-05 10:11:30,736 1 INFO proloc odoo.addons.base.models.ir_cron: Starting job `Partner Autocomplete: Sync with remote DB`. 
+proloc_odoo  | 2026-06-05 10:11:30,742 1 INFO proloc odoo.addons.base.models.ir_cron: Job done: `Partner Autocomplete: Sync with remote DB` (0.006s). 
+proloc_odoo  | 2026-06-05 10:11:30,758 1 INFO proloc odoo.addons.base.models.ir_cron: Starting job `SMS: SMS Queue Manager`. 
+proloc_odoo  | 2026-06-05 10:11:30,767 1 INFO proloc odoo.addons.base.models.ir_cron: Job done: `SMS: SMS Queue Manager` (0.009s). 
+proloc_odoo  | 2026-06-05 10:11:30,779 1 INFO proloc odoo.addons.base.models.ir_cron: Starting job `Snailmail: process letters queue`. 
+proloc_odoo  | 2026-06-05 10:11:30,790 1 INFO proloc odoo.addons.base.models.ir_cron: Job done: `Snailmail: process letters queue` (0.010s). 
+proloc_odoo  | 2026-06-05 10:11:30,802 1 INFO proloc odoo.addons.base.models.ir_cron: Starting job `Notification: Send scheduled message notifications`. 
+proloc_odoo  | 2026-06-05 10:11:30,813 1 INFO proloc odoo.addons.base.models.ir_cron: Job done: `Notification: Send scheduled message notifications` (0.011s). 
+proloc_odoo  | 2026-06-05 10:11:30,826 1 INFO proloc odoo.addons.base.models.ir_cron: Starting job `Mail: Email Queue Manager`. 
+proloc_odoo  | 2026-06-05 10:11:30,838 1 INFO proloc odoo.addons.base.models.ir_cron: Job done: `Mail: Email Queue Manager` (0.012s). 
+proloc_odoo  | 2026-06-05 10:11:30,999 1 INFO proloc odoo.addons.base.models.ir_module: ALLOW access to module.button_immediate_upgrade on ["ProLoc — Gestion de location d'outillage"] to user admin@proloc.ma #2 via 172.22.0.1 
+proloc_odoo  | 2026-06-05 10:11:31,001 1 INFO proloc odoo.addons.base.models.ir_module: ALLOW access to module.button_upgrade on ["ProLoc — Gestion de location d'outillage"] to user admin@proloc.ma #2 via 172.22.0.1 
+proloc_odoo  | 2026-06-05 10:11:31,001 1 INFO proloc odoo.addons.base.models.ir_module: ALLOW access to module.update_list on ["ProLoc — Gestion de location d'outillage"] to user admin@proloc.ma #2 via 172.22.0.1 
+proloc_odoo  | 2026-06-05 10:11:33,928 1 INFO proloc odoo.addons.base.models.ir_module: ALLOW access to module.button_install on [] to user admin@proloc.ma #2 via 172.22.0.1 
+proloc_odoo  | 2026-06-05 10:11:35,055 1 INFO proloc odoo.modules.loading: loading 1 modules... 
+proloc_odoo  | 2026-06-05 10:11:35,068 1 INFO proloc odoo.modules.loading: 1 modules loaded in 0.01s, 0 queries (+0 extra) 
+proloc_odoo  | 2026-06-05 10:11:35,276 1 INFO proloc odoo.modules.loading: updating modules list 
+proloc_odoo  | 2026-06-05 10:11:35,279 1 INFO proloc odoo.addons.base.models.ir_module: ALLOW access to module.update_list on [] to user __system__ #1 via 172.22.0.1 
+proloc_odoo  | 2026-06-05 10:11:36,250 1 INFO proloc odoo.modules.loading: loading 57 modules... 
+proloc_odoo  | 2026-06-05 10:11:36,284 1 INFO proloc odoo.modules.loading: Loading module proloc_rental (53/57) 
+proloc_odoo  | 2026-06-05 10:11:36,597 1 INFO proloc odoo.modules.registry: module proloc_rental: creating or updating database tables 
+proloc_odoo  | 2026-06-05 10:11:37,255 1 INFO proloc odoo.modules.loading: loading proloc_rental/security/ir.model.access.csv 
+proloc_odoo  | 2026-06-05 10:11:37,303 1 INFO proloc odoo.modules.loading: loading proloc_rental/views/proloc_equipment_view.xml 
+proloc_odoo  | 2026-06-05 10:11:37,320 1 ERROR proloc odoo.tools.convert: The XML file '/mnt/extra-addons/proloc_rental/views/proloc_equipment_view.xml' does not fit the required schema! 
+proloc_odoo  | Traceback (most recent call last):
+proloc_odoo  |   File "/usr/lib/python3/dist-packages/odoo/tools/convert.py", line 731, in convert_xml_import
+proloc_odoo  |     relaxng.assert_(doc)
+proloc_odoo  |   File "src/lxml/etree.pyx", line 3648, in lxml.etree._Validator.assert_
+proloc_odoo  | AssertionError: Element odoo has extra content: record, line 3
+proloc_odoo  | 2026-06-05 10:11:37,322 1 WARNING proloc odoo.tools.convert: /mnt/extra-addons/proloc_rental/views/proloc_equipment_view.xml:3:0:ERROR:RELAXNGV:RELAXNG_ERR_EXTRACONTENT: Element odoo has extra content: record 
+proloc_odoo  | 2026-06-05 10:11:37,322 1 INFO proloc odoo.tools.convert: Install 'jingtrang' for more precise and useful validation messages. 
+proloc_odoo  | 2026-06-05 10:11:37,342 1 WARNING proloc odoo.modules.loading: Transient module states were reset 
+proloc_odoo  | 2026-06-05 10:11:37,345 1 ERROR proloc odoo.modules.registry: Failed to load registry 
+proloc_odoo  | Traceback (most recent call last):
+proloc_odoo  |   File "/usr/lib/python3/dist-packages/odoo/modules/registry.py", line 110, in new
+proloc_odoo  |     odoo.modules.load_modules(registry, force_demo, status, update_module)
+proloc_odoo  |   File "/usr/lib/python3/dist-packages/odoo/modules/loading.py", line 481, in load_modules
+proloc_odoo  |     processed_modules += load_marked_modules(env, graph,
+proloc_odoo  |   File "/usr/lib/python3/dist-packages/odoo/modules/loading.py", line 366, in load_marked_modules
+proloc_odoo  |     loaded, processed = load_module_graph(
+proloc_odoo  |   File "/usr/lib/python3/dist-packages/odoo/modules/loading.py", line 229, in load_module_graph
+proloc_odoo  |     load_data(env, idref, mode, kind='data', package=package)
+proloc_odoo  |   File "/usr/lib/python3/dist-packages/odoo/modules/loading.py", line 73, in load_data
+proloc_odoo  |     tools.convert_file(env, package.name, filename, idref, mode, noupdate, kind)
+proloc_odoo  |   File "/usr/lib/python3/dist-packages/odoo/tools/convert.py", line 682, in convert_file
+proloc_odoo  |     convert_xml_import(env, module, fp, idref, mode, noupdate)
+proloc_odoo  |   File "/usr/lib/python3/dist-packages/odoo/tools/convert.py", line 731, in convert_xml_import
+proloc_odoo  |     relaxng.assert_(doc)
+proloc_odoo  |   File "src/lxml/etree.pyx", line 3648, in lxml.etree._Validator.assert_
+proloc_odoo  | AssertionError: Element odoo has extra content: record, line 3
+proloc_odoo  | 2026-06-05 10:11:37,356 1 INFO proloc odoo.modules.loading: loading 1 modules... 
+proloc_odoo  | 2026-06-05 10:11:37,367 1 INFO proloc odoo.modules.loading: 1 modules loaded in 0.01s, 0 queries (+0 extra) 
+proloc_odoo  | 2026-06-05 10:11:37,376 1 INFO proloc odoo.modules.loading: loading 57 modules... 
+proloc_odoo  | 2026-06-05 10:11:37,433 1 INFO proloc odoo.modules.loading: 57 modules loaded in 0.06s, 0 queries (+0 extra) 
+proloc_odoo  | 2026-06-05 10:11:37,639 1 INFO proloc odoo.modules.loading: Modules loaded. 
+proloc_odoo  | 2026-06-05 10:11:37,645 1 INFO proloc odoo.modules.registry: Registry loaded in 0.297s 
+proloc_odoo  | 2026-06-05 10:11:37,657 1 ERROR proloc odoo.http: Exception during request handling. 
+proloc_odoo  | Traceback (most recent call last):
+proloc_odoo  |   File "/usr/lib/python3/dist-packages/odoo/http.py", line 2410, in __call__
+proloc_odoo  |     response = request._serve_db()
+proloc_odoo  |   File "/usr/lib/python3/dist-packages/odoo/http.py", line 1985, in _serve_db
+proloc_odoo  |     return service_model.retrying(self._serve_ir_http, self.env)
+proloc_odoo  |   File "/usr/lib/python3/dist-packages/odoo/service/model.py", line 153, in retrying
+proloc_odoo  |     result = func()
+proloc_odoo  |   File "/usr/lib/python3/dist-packages/odoo/http.py", line 2013, in _serve_ir_http
+proloc_odoo  |     response = self.dispatcher.dispatch(rule.endpoint, args)
+proloc_odoo  |   File "/usr/lib/python3/dist-packages/odoo/http.py", line 2217, in dispatch
+proloc_odoo  |     result = self.request.registry['ir.http']._dispatch(endpoint)
+proloc_odoo  |   File "/usr/lib/python3/dist-packages/odoo/addons/base/models/ir_http.py", line 221, in _dispatch
+proloc_odoo  |     result = endpoint(**request.params)
+proloc_odoo  |   File "/usr/lib/python3/dist-packages/odoo/http.py", line 799, in route_wrapper
+proloc_odoo  |     result = endpoint(self, *args, **params_ok)
+proloc_odoo  |   File "/usr/lib/python3/dist-packages/odoo/addons/web/controllers/dataset.py", line 29, in call_button
+proloc_odoo  |     action = self._call_kw(model, method, args, kwargs)
+proloc_odoo  |   File "/usr/lib/python3/dist-packages/odoo/addons/web/controllers/dataset.py", line 21, in _call_kw
+proloc_odoo  |     return call_kw(Model, method, args, kwargs)
+proloc_odoo  |   File "/usr/lib/python3/dist-packages/odoo/api.py", line 484, in call_kw
+proloc_odoo  |     result = _call_kw_multi(method, model, args, kwargs)
+proloc_odoo  |   File "/usr/lib/python3/dist-packages/odoo/api.py", line 469, in _call_kw_multi
+proloc_odoo  |     result = method(recs, *args, **kwargs)
+proloc_odoo  |   File "<decorator-gen-83>", line 2, in button_immediate_upgrade
+proloc_odoo  |   File "/usr/lib/python3/dist-packages/odoo/addons/base/models/ir_module.py", line 77, in check_and_log
+proloc_odoo  |     return method(self, *args, **kwargs)
+proloc_odoo  |   File "/usr/lib/python3/dist-packages/odoo/addons/base/models/ir_module.py", line 680, in button_immediate_upgrade
+proloc_odoo  |     return self._button_immediate_function(self.env.registry[self._name].button_upgrade)
+proloc_odoo  |   File "/usr/lib/python3/dist-packages/odoo/addons/base/models/ir_module.py", line 613, in _button_immediate_function
+proloc_odoo  |     registry = modules.registry.Registry.new(self._cr.dbname, update_module=True)
+proloc_odoo  |   File "<decorator-gen-16>", line 2, in new
+proloc_odoo  |   File "/usr/lib/python3/dist-packages/odoo/tools/func.py", line 87, in locked
+proloc_odoo  |     return func(inst, *args, **kwargs)
+proloc_odoo  |   File "/usr/lib/python3/dist-packages/odoo/modules/registry.py", line 110, in new
+proloc_odoo  |     odoo.modules.load_modules(registry, force_demo, status, update_module)
+proloc_odoo  |   File "/usr/lib/python3/dist-packages/odoo/modules/loading.py", line 481, in load_modules
+proloc_odoo  |     processed_modules += load_marked_modules(env, graph,
+proloc_odoo  |   File "/usr/lib/python3/dist-packages/odoo/modules/loading.py", line 366, in load_marked_modules
+proloc_odoo  |     loaded, processed = load_module_graph(
+proloc_odoo  |   File "/usr/lib/python3/dist-packages/odoo/modules/loading.py", line 229, in load_module_graph
+proloc_odoo  |     load_data(env, idref, mode, kind='data', package=package)
+proloc_odoo  |   File "/usr/lib/python3/dist-packages/odoo/modules/loading.py", line 73, in load_data
+proloc_odoo  |     tools.convert_file(env, package.name, filename, idref, mode, noupdate, kind)
+proloc_odoo  |   File "/usr/lib/python3/dist-packages/odoo/tools/convert.py", line 682, in convert_file
+proloc_odoo  |     convert_xml_import(env, module, fp, idref, mode, noupdate)
+proloc_odoo  |   File "/usr/lib/python3/dist-packages/odoo/tools/convert.py", line 731, in convert_xml_import
+proloc_odoo  |     relaxng.assert_(doc)
+proloc_odoo  |   File "src/lxml/etree.pyx", line 3648, in lxml.etree._Validator.assert_
+proloc_odoo  | AssertionError: Element odoo has extra content: record, line 3
+proloc_odoo  | 2026-06-05 10:11:37,658 1 INFO proloc werkzeug: 172.22.0.1 - - [05/Jun/2026 10:11:37] "POST /web/dataset/call_button HTTP/1.1" 200 - 3180 2.143 4.526
+proloc_odoo  | 2026-06-05 10:16:31,172 1 INFO proloc odoo.addons.base.models.ir_cron: Starting job `Partner Autocomplete: Sync with remote DB`. 
+proloc_odoo  | 2026-06-05 10:16:31,179 1 INFO proloc odoo.addons.base.models.ir_cron: Job done: `Partner Autocomplete: Sync with remote DB` (0.007s). 
+proloc_odoo  | 2026-06-05 10:16:31,202 1 INFO proloc odoo.addons.base.models.ir_cron: Starting job `SMS: SMS Queue Manager`. 
+proloc_odoo  | 2026-06-05 10:16:31,209 1 INFO proloc odoo.addons.base.models.ir_cron: Job done: `SMS: SMS Queue Manager` (0.007s). 
+proloc_odoo  | 2026-06-05 10:16:31,224 1 INFO proloc odoo.addons.base.models.ir_cron: Starting job `Snailmail: process letters queue`. 
+proloc_odoo  | 2026-06-05 10:16:31,236 1 INFO proloc odoo.addons.base.models.ir_cron: Job done: `Snailmail: process letters queue` (0.012s). 
+proloc_odoo  | 2026-06-05 10:16:31,252 1 INFO proloc odoo.addons.base.models.ir_cron: Starting job `Notification: Send scheduled message notifications`. 
+proloc_odoo  | 2026-06-05 10:16:31,259 1 INFO proloc odoo.addons.base.models.ir_cron: Job done: `Notification: Send scheduled message notifications` (0.007s). 
+proloc_odoo  | 2026-06-05 10:16:31,279 1 INFO proloc odoo.addons.base.models.ir_cron: Starting job `Mail: Email Queue Manager`. 
+proloc_odoo  | 2026-06-05 10:16:31,287 1 INFO proloc odoo.addons.base.models.ir_cron: Job done: `Mail: Email Queue Manager` (0.009s). 
