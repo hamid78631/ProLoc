@@ -7,9 +7,15 @@
             <tree string="Tickets Maintenance">
                 <field name="name"/>
                 <field name="equipment_id"/>
+                <field name="quantity"/>
                 <field name="trigger_type"/>
                 <field name="technician_id"/>
-                <field name="state" widget="badge"/>
+                <field name="state" widget="badge"
+                    decoration-info="state == 'draft'"
+                    decoration-warning="state == 'assigned'"
+                    decoration-primary="state == 'testing'"
+                    decoration-success="state == 'done'"
+                    decoration-danger="state == 'scrapped'"/>
             </tree>
         </field>
     </record>
@@ -20,22 +26,35 @@
         <field name="arch" type="xml">
             <form string="Ticket Maintenance">
                 <header>
-                    <button name="action_assign_tech" string="Affecter Technicien" type="object" invisible="state != 'draft'" class="btn-primary"/>
-                    <button name="action_test_functionality" string="Tester l'outil" type="object" invisible="state != 'assigned'" class="btn-primary"/>
-                    <button name="action_validate_and_release" string="Remettre en Service" type="object" invisible="state != 'testing'" class="btn-success"/>
-                    <field name="state" widget="statusbar" statusbar_visible="draft,evaluated,assigned,testing,done"/>
+                    <!-- Étape 1 : Évaluation du diagnostic -->
+                    <button name="action_evaluate" string="Marquer Réparable"
+                        type="object" invisible="state != 'draft'" class="btn-primary"/>
+                    <button name="action_scrap" string="Mettre au Rebut (Irréparable)"
+                        type="object" invisible="state != 'draft'" class="btn-danger"/>
+                    <!-- Étape 2 : Affectation technicien -->
+                    <button name="action_assign_tech" string="Affecter Technicien"
+                        type="object" invisible="state != 'evaluated'" class="btn-primary"/>
+                    <!-- Étape 3 : Test -->
+                    <button name="action_test_functionality" string="Tester l'Outil"
+                        type="object" invisible="state != 'assigned'" class="btn-primary"/>
+                    <!-- Étape 4 : Remise en service -->
+                    <button name="action_validate_and_release" string="Remettre en Service"
+                        type="object" invisible="state != 'testing'" class="btn-success"/>
+                    <field name="state" widget="statusbar"
+                        statusbar_visible="draft,evaluated,assigned,testing,done"/>
                 </header>
                 <sheet>
                     <group>
                         <group>
                             <field name="equipment_id"/>
+                            <field name="quantity"/>
                             <field name="trigger_type"/>
                         </group>
                         <group>
                             <field name="technician_id"/>
                         </group>
                     </group>
-                    <group string="Description de la panne">
+                    <group string="Description de la panne / intervention">
                         <field name="description" nolabel="1"/>
                     </group>
                 </sheet>

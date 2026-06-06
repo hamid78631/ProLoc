@@ -14,3 +14,4 @@ from . import proloc_equipment
 from . import proloc_rental
 from . import proloc_maintenance
 from . import proloc_damage
+from . import proloc_return_wizard

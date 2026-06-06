@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <!-- DEMANDES DE LOCATION -->
+    <!-- ======================================================
+         DEMANDES DE LOCATION
+         ====================================================== -->
     <record id="view_proloc_rental_request_tree" model="ir.ui.view">
         <field name="name">proloc.rental.request.tree</field>
         <field name="model">proloc.rental.request</field>
@@ -9,7 +11,13 @@
                 <field name="name"/>
                 <field name="client_id"/>
                 <field name="date_request"/>
-                <field name="state" widget="badge" decoration-info="state == 'draft'" decoration-success="state == 'verified'" decoration-danger="state == 'rejected'"/>
+                <field name="equipment_id"/>
+                <field name="quantity"/>
+                <field name="duration_days"/>
+                <field name="price_subtotal"/>
+                <field name="state" widget="badge"
+                    decoration-info="state == 'draft'"
+                    decoration-success="state == 'converted'"/>
             </tree>
         </field>
     </record>
@@ -20,20 +28,48 @@
         <field name="arch" type="xml">
             <form string="Demande de Location">
                 <header>
-                    <button name="action_verify_availability" string="Vérifier Dispo" type="object" invisible="state != 'draft'" class="btn-primary"/>
-                    <button name="action_reject" string="Refuser (Indisponible)" type="object" invisible="state != 'draft'" class="btn-secondary"/>
-                    <!-- Bouton Convertir en Contrat ajouté -->
-                    <button name="action_convert_to_order" string="Convertir en Contrat" type="object" invisible="state != 'verified'" class="btn-success"/>
-                    
-                    <field name="state" widget="statusbar" statusbar_visible="draft,verified,rejected,converted"/>
+                    <button name="action_convert_to_order" string="Créer le Contrat"
+                        type="object" invisible="state != 'draft'" class="btn-primary"/>
+                    <field name="state" widget="statusbar"
+                        statusbar_visible="draft,converted"/>
                 </header>
                 <sheet>
+                    <!-- Smart button vers le contrat généré -->
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_order" type="object"
+                            class="oe_stat_button" icon="fa-file-text-o"
+                            invisible="not order_id">
+                            <div class="o_stat_info">
+                                <span class="o_stat_text">Contrat</span>
+                            </div>
+                        </button>
+                    </div>
+                    <!-- Champs techniques nécessaires aux expressions invisible -->
+                    <field name="order_id" invisible="1"/>
+
                     <div class="oe_title">
                         <h1><field name="name" readonly="1"/></h1>
                     </div>
                     <group>
-                        <field name="client_id"/>
-                        <field name="date_request"/>
+                        <group string="Client">
+                            <field name="client_id"/>
+                            <field name="date_request"/>
+                        </group>
+                        <group string="Outil demandé">
+                            <field name="equipment_id"
+                                domain="[('status', '=', 'available')]"/>
+                            <field name="quantity"/>
+                            <field name="duration_days"/>
+                        </group>
+                    </group>
+                    <group string="Tarification estimée">
+                        <group>
+                            <field name="price_unit"/>
+                        </group>
+                        <group>
+                            <field name="price_subtotal" readonly="1"
+                                class="oe_subtotal_footer_separator"/>
+                        </group>
                     </group>
                 </sheet>
                 <div class="oe_chatter">
@@ -51,7 +87,9 @@
         <field name="view_mode">tree,form</field>
     </record>
 
-    <!-- CONTRATS DE LOCATION -->
+    <!-- ======================================================
+         CONTRATS DE LOCATION
+         ====================================================== -->
     <record id="view_proloc_rental_order_kanban" model="ir.ui.view">
         <field name="name">proloc.rental.order.kanban</field>
         <field name="model">proloc.rental.order</field>
@@ -60,11 +98,14 @@
                 <field name="name"/>
                 <field name="client_id"/>
                 <field name="total_rental_cost"/>
+                <field name="state"/>
                 <templates>
                     <t t-name="kanban-box">
                         <div class="oe_kanban_global_click">
                             <div class="oe_kanban_details">
-                                <strong class="o_kanban_record_title"><field name="name"/></strong>
+                                <strong class="o_kanban_record_title">
+                                    <field name="name"/>
+                                </strong>
                                 <div>Client : <field name="client_id"/></div>
                                 <div>Total : <field name="total_rental_cost"/> DH</div>
                             </div>
@@ -84,6 +125,7 @@
                 <field name="client_id"/>
                 <field name="date_start"/>
                 <field name="date_end"/>
+                <field name="total_caution" sum="Total Cautions"/>
                 <field name="total_rental_cost" sum="Total Global"/>
                 <field name="state" widget="badge"/>
             </tree>
@@ -96,14 +138,29 @@
         <field name="arch" type="xml">
             <form string="Contrat de Location">
                 <header>
-                    <button name="action_send_quotation" string="Envoyer le Devis" type="object" invisible="state != 'draft'" class="btn-primary"/>
-                    <button name="action_confirm_deposit" string="Valider la Caution" type="object" invisible="state != 'sent'" class="btn-primary"/>
-                    <button name="action_pickup_equipment" string="Livrer / Récupérer Outil" type="object" invisible="state != 'confirmed'" class="btn-primary"/>
-                    <button name="action_return_equipment" string="Enregistrer la Restitution" type="object" invisible="state != 'active'" class="btn-primary"/>
-                    
-                    <field name="state" widget="statusbar" statusbar_visible="draft,sent,confirmed,active,returned,done"/>
+                    <button name="action_send_quotation" string="Envoyer le Devis"
+                        type="object" invisible="state != 'draft'" class="btn-primary"/>
+                    <button name="action_confirm_deposit" string="Valider Caution + Facturer"
+                        type="object" invisible="state != 'sent'" class="btn-primary"/>
+                    <button name="action_pickup_equipment" string="Remettre l'Outil au Client"
+                        type="object" invisible="state != 'confirmed'" class="btn-primary"/>
+                    <button name="action_return_equipment" string="Enregistrer la Restitution"
+                        type="object" invisible="state != 'active'" class="btn-success"/>
+                    <field name="state" widget="statusbar"
+                        statusbar_visible="draft,sent,confirmed,active,returned,done"/>
                 </header>
                 <sheet>
+                    <!-- Champs techniques nécessaires aux expressions invisible -->
+                    <field name="invoice_id" invisible="1"/>
+
+                    <!-- Smart button Facture -->
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_invoice" type="object"
+                            class="oe_stat_button" icon="fa-pencil-square-o"
+                            invisible="not invoice_id">
+                            <field name="invoice_count" widget="statinfo" string="Facture"/>
+                        </button>
+                    </div>
                     <div class="oe_title">
                         <h1><field name="name" readonly="1"/></h1>
                     </div>
@@ -121,7 +178,9 @@
                         <page string="Matériels Loués" name="equipment_lines">
                             <field name="rental_line_ids">
                                 <tree editable="bottom">
-                                    <field name="equipment_id" domain="[('status', '=', 'available')]"/>
+                                    <field name="equipment_id"
+                                        domain="[('status', '=', 'available')]"/>
+                                    <field name="quantity"/>
                                     <field name="duration_days"/>
                                     <field name="price_unit"/>
                                     <field name="price_subtotal" readonly="1"/>
@@ -129,7 +188,8 @@
                             </field>
                             <group class="oe_subtotal_footer oe_right">
                                 <field name="total_caution" readonly="1"/>
-                                <field name="total_rental_cost" readonly="1" class="oe_subtotal_footer_separator"/>
+                                <field name="total_rental_cost" readonly="1"
+                                    class="oe_subtotal_footer_separator"/>
                             </group>
                         </page>
                     </notebook>
@@ -149,7 +209,9 @@
         <field name="view_mode">kanban,tree,form</field>
     </record>
 
-    <!-- CONSTATS DE DOMMAGES -->
+    <!-- ======================================================
+         CONSTATS DE DOMMAGES
+         ====================================================== -->
     <record id="view_proloc_damage_report_tree" model="ir.ui.view">
         <field name="name">proloc.damage.report.tree</field>
         <field name="model">proloc.damage.report</field>
@@ -159,7 +221,11 @@
                 <field name="rental_order_id"/>
                 <field name="equipment_id"/>
                 <field name="estimated_repair_cost"/>
-                <field name="action_taken" widget="badge"/>
+                <field name="action_taken" widget="badge"
+                    decoration-warning="action_taken == 'none'"
+                    decoration-info="action_taken == 'maintenance_only'"
+                    decoration-danger="action_taken == 'charged_only'"
+                    decoration-success="action_taken == 'both'"/>
             </tree>
         </field>
     </record>
@@ -170,10 +236,33 @@
         <field name="arch" type="xml">
             <form string="Constat de Dommage">
                 <header>
-                    <button name="action_trigger_maintenance" string="Envoyer en Réparation" type="object" invisible="action_taken == 'send_maintenance'" class="btn-danger"/>
+                    <!-- Les deux actions sont indépendantes (AND gateway BPMN) -->
+                    <button name="action_trigger_maintenance" string="Envoyer en Réparation"
+                        type="object" invisible="maintenance_ticket_id" class="btn-warning"/>
+                    <button name="action_charge_client" string="Facturer au Client"
+                        type="object"
+                        invisible="repair_invoice_id or not estimated_repair_cost"
+                        class="btn-danger"/>
                     <field name="action_taken" widget="statusbar"/>
                 </header>
                 <sheet>
+                    <!-- Smart buttons vers le ticket et la facture liés -->
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_maintenance_ticket" type="object"
+                            class="oe_stat_button" icon="fa-wrench"
+                            invisible="not maintenance_ticket_id">
+                            <div class="o_stat_info">
+                                <span class="o_stat_text">Ticket</span>
+                            </div>
+                        </button>
+                        <button name="action_view_repair_invoice" type="object"
+                            class="oe_stat_button" icon="fa-pencil-square-o"
+                            invisible="not repair_invoice_id">
+                            <div class="o_stat_info">
+                                <span class="o_stat_text">Facture</span>
+                            </div>
+                        </button>
+                    </div>
                     <group>
                         <group>
                             <field name="rental_order_id"/>
@@ -181,12 +270,19 @@
                         </group>
                         <group>
                             <field name="estimated_repair_cost"/>
+                            <field name="maintenance_ticket_id" readonly="1"/>
+                            <field name="repair_invoice_id" readonly="1"/>
                         </group>
                     </group>
                     <group string="Détails des dégâts constatés">
                         <field name="damage_description" nolabel="1"/>
                     </group>
                 </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
             </form>
         </field>
     </record>

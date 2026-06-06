@@ -5,3 +5,5 @@ access_proloc_rental_order,proloc.rental.order,model_proloc_rental_order,base.gr
 access_proloc_rental_line,proloc.rental.line,model_proloc_rental_line,base.group_user,1,1,1,1
 access_proloc_maintenance_ticket,proloc.maintenance.ticket,model_proloc_maintenance_ticket,base.group_user,1,1,1,1
 access_proloc_damage_report,proloc.damage.report,model_proloc_damage_report,base.group_user,1,1,1,1
+access_proloc_return_wizard,proloc.return.wizard,model_proloc_return_wizard,base.group_user,1,1,1,1
+access_proloc_return_wizard_line,proloc.return.wizard.line,model_proloc_return_wizard_line,base.group_user,1,1,1,1

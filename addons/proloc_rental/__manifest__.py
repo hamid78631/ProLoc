@@ -44,9 +44,11 @@ Développé dans le cadre du cours de Conception de SI.
     'data': [
         'security/ir.model.access.csv',
         'data/proloc_demo_data.xml',
+        'data/proloc_sequences.xml',
         'views/proloc_equipment_view.xml',
         'views/proloc_rental_view.xml',
         'views/proloc_maintenance_view.xml',
+        'views/proloc_return_wizard_view.xml',
         'views/proloc_menu.xml',
     ],
 

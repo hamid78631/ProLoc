@@ -14,13 +14,14 @@
             <field name="name">Découpe</field>
         </record>
 
+        <!-- status est calculé automatiquement depuis total_quantity -->
         <record id="equipment_perceuse_bosch" model="proloc.equipment">
             <field name="name">Perceuse à Percussion Bosch GSB 21-2</field>
             <field name="serial_number">SN-PERC-2026-001</field>
             <field name="category_id" ref="cat_percage"/>
             <field name="daily_rate">150.0</field>
             <field name="caution_required">1500.0</field>
-            <field name="status">available</field>
+            <field name="total_quantity">5</field>
         </record>
         <record id="equipment_ponceuse_makita" model="proloc.equipment">
             <field name="name">Ponceuse à Bande Makita 9403</field>
@@ -28,7 +29,7 @@
             <field name="category_id" ref="cat_poncage"/>
             <field name="daily_rate">200.0</field>
             <field name="caution_required">2000.0</field>
-            <field name="status">available</field>
+            <field name="total_quantity">3</field>
         </record>
         <record id="equipment_poste_soudure" model="proloc.equipment">
             <field name="name">Poste à Souder Inverter GYSMI 160P</field>
@@ -36,7 +37,7 @@
             <field name="category_id" ref="cat_soudure"/>
             <field name="daily_rate">250.0</field>
             <field name="caution_required">3000.0</field>
-            <field name="status">available</field>
+            <field name="total_quantity">2</field>
         </record>
         <record id="equipment_scie_radiale" model="proloc.equipment">
             <field name="name">Scie Radiale à Onglet DeWalt DWS774</field>
@@ -44,7 +45,7 @@
             <field name="category_id" ref="cat_decoupe"/>
             <field name="daily_rate">300.0</field>
             <field name="caution_required">3500.0</field>
-            <field name="status">available</field>
+            <field name="total_quantity">2</field>
         </record>
     </data>
 </odoo>

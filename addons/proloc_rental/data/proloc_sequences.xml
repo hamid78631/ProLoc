@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- Séquence pour les demandes de location -->
+        <record id="seq_proloc_rental_request" model="ir.sequence">
+            <field name="name">ProLoc — Demandes de location</field>
+            <field name="code">proloc.rental.request</field>
+            <field name="prefix"></field>
+            <field name="padding">4</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+        </record>
+
+        <!-- Séquence pour les contrats de location -->
+        <record id="seq_proloc_rental_order" model="ir.sequence">
+            <field name="name">ProLoc — Contrats de location</field>
+            <field name="code">proloc.rental.order</field>
+            <field name="prefix"></field>
+            <field name="padding">4</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+        </record>
+
+        <!-- Séquence pour les tickets de maintenance -->
+        <record id="seq_proloc_maintenance_ticket" model="ir.sequence">
+            <field name="name">ProLoc — Tickets de maintenance</field>
+            <field name="code">proloc.maintenance.ticket</field>
+            <field name="prefix"></field>
+            <field name="padding">4</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+        </record>
+
+        <!-- Séquence pour les constats de dommages -->
+        <record id="seq_proloc_damage_report" model="ir.sequence">
+            <field name="name">ProLoc — Constats de dommages</field>
+            <field name="code">proloc.damage.report</field>
+            <field name="prefix"></field>
+            <field name="padding">4</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+        </record>
+
+    </data>
+</odoo>

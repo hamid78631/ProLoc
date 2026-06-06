@@ -13,4 +13,5 @@
     <menuitem id="menu_action_proloc_maintenance_ticket" name="Tickets d'Intervention" parent="menu_proloc_maintenance_cat" action="action_proloc_maintenance" sequence="10"/>
     
     <menuitem id="menu_action_proloc_equipment" name="Nos Machines Équipements" parent="menu_proloc_equipments_cat" action="action_proloc_equipment" sequence="10"/>
+    <menuitem id="menu_action_proloc_renouvellement" name="Renouvellement du Parc" parent="menu_proloc_equipments_cat" action="action_proloc_renouvellement" sequence="20"/>
 </odoo>
